@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@theme {
+  --color-dark-900: #0a0f1a;
+  --color-dark-800: #0d1424;
+  --color-dark-700: #111827;
+  --color-accent: #3b82f6;
+  --color-accent-dark: #1d4ed8;
+}
+
+html {
+  font-family: 'Outfit', 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* Smooth transitions */
+* {
+  transition-property: background-color, border-color, color, opacity, transform, box-shadow;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Tabular numbers for financial data */
+.font-mono, [class*="tabular-nums"], .font-space-mono {
+  font-family: 'Space Mono', 'SFMono-Regular', Consolas, monospace !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Glassmorphism system */
+.glass-card {
+  background: rgba(13, 20, 36, 0.45);
+  backdrop-filter: blur(16px) saturate(120%);
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 1rem;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.35);
+}
+
+.glass-panel {
+  background: rgba(10, 15, 26, 0.55);
+  backdrop-filter: blur(12px) saturate(100%);
+  -webkit-backdrop-filter: blur(12px) saturate(100%);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.glass-card-hover:hover {
+  background: rgba(18, 28, 48, 0.55);
+  border-color: rgba(99, 102, 241, 0.25);
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.45), 0 0 20px -8px rgba(99, 102, 241, 0.15);
+  transform: translateY(-1px);
+}
+
+/* Glowing border animations */
+.glow-border {
+  position: relative;
+}
+.glow-border::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899, #3b82f6);
+  background-size: 300% 300%;
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  animation: rotate-gradient 6s linear infinite;
+}
+.glow-border:hover::after {
+  opacity: 0.18;
+}
+@keyframes rotate-gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Animation for loading pulse */
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.7; }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 2s ease-in-out infinite;
+}
+
+/* Gradient text */
+.text-gradient {
+  background: linear-gradient(135deg, #60a5fa, #c084fc, #ec4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-emerald {
+  background: linear-gradient(135deg, #34d399, #059669);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-red {
+  background: linear-gradient(135deg, #f87171, #dc2626);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Data loading skeleton */
+.skeleton {
+  background: linear-gradient(90deg, #121b2d 25%, #243555 50%, #121b2d 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s ease-in-out infinite;
+  border-radius: 4px;
+}
+
+@keyframes skeleton-loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Remove default focus outline, add custom */
+input:focus, button:focus-visible {
+  outline: none;
+  ring: 1px solid rgba(139, 92, 246, 0.4);
+}
+
+/* Price change animation */
+@keyframes flash-green {
+  0% { text-shadow: 0 0 10px rgba(52, 211, 153, 0.8); color: #34d399; }
+  100% { text-shadow: none; }
+}
+@keyframes flash-red {
+  0% { text-shadow: 0 0 10px rgba(248, 113, 113, 0.8); color: #f87171; }
+  100% { text-shadow: none; }
+}
+
+.flash-up {
+  animation: flash-green 1s ease-out;
+}
+.flash-down {
+  animation: flash-red 1s ease-out;
+}
